@@ -50,12 +50,13 @@ const daftarPilih = (el, isi, saat) => {
 
 /* Website: nama, jenis, gambar, tinggi gambar, keterangan, alamat */
 const SITUS = [
-  ["Griya Konstruksi", "Klien", "griya", 2700, "Klien di Jember, fabrikasi stainless. Pembeli bisa minta penawaran untuk tiap produk.", "https://egaevans.github.io/griya-konstruksi/"],
-  ["Magna Tarot", "Usaha kami", "tarot", 2700, "Pengunjung membaca layanan dan artikel, lalu memesan lewat WhatsApp.", "https://magnatarot.com/"],
-  ["Didih", "Contoh, kafe fiktif", "didih", 1515, "Website kafe. Pilih menu, atur jumlahnya, totalnya langsung terhitung.", "konsep/didih.html"],
-  ["Lereng", "Contoh, glamping fiktif", "lereng", 1195, "Website penginapan. Pilih tanggal dan tenda, biayanya langsung keluar.", "konsep/lereng.html"]
+  ["Griya Konstruksi", "Klien, fabrikasi stainless", "griya", 2700, "Katalog produk stainless. Pembeli bisa minta penawaran untuk tiap produk.", "https://egaevans.github.io/griya-konstruksi/"],
+  ["Magna Tarot", "Jasa tarot", "tarot", 2700, "Pengunjung membaca layanan dan artikel, lalu memesan lewat WhatsApp.", "https://magnatarot.com/"],
+  ["Didih", "Template kafe", "didih", 1515, "Pilih menu, atur jumlahnya, totalnya langsung terhitung.", "konsep/didih.html"],
+  ["Lereng", "Template penginapan", "lereng", 1195, "Pilih tanggal dan tenda, biaya menginapnya langsung keluar.", "konsep/lereng.html"]
 ];
 const jendela = $("jendela"), sImg = $("situsImg");
+const mirip = nama => wa(`Halo Magna Studio, saya mau website yang mirip ${nama} untuk usaha saya.`);
 let situsTampak = false;
 function gulung() {
   jendela.classList.remove("jalan");
@@ -67,17 +68,29 @@ function gulung() {
 daftarPilih($("situs"), SITUS, i => {
   const [nama, , g, t, ket, url] = SITUS[i];
   sImg.height = t; sImg.src = `img/web-${g}.jpg`; sImg.alt = `Website ${nama}`;
-  $("situsKet").textContent = ket; $("situsBuka").href = url; gulung();
+  $("situsKet").textContent = ket; $("situsBuka").href = url; $("situsMirip").href = mirip(nama); gulung();
 });
+$("situsMirip").href = mirip(SITUS[0][0]);
 new IntersectionObserver(([e]) => { if (e.isIntersecting !== situsTampak) { situsTampak = e.isIntersecting; gulung(); } }, { threshold: .5 }).observe(jendela);
 
-/* Video per jasa. Berkas: video/NAMA.mp4, NAMA-loop.mp4, NAMA.jpg */
-const JASA = [
-  ["Video AI", "Mulai Rp300 ribu", "Tidak perlu syuting. Cukup cerita atau foto produk, kami buatkan gambar, suara, dan teksnya.", "300000", [["clay", "Animasi clay, tangan ajaib", "Cerita pendek"], ["prediksi", "Prediksi 2027", "Iklan jasa tarot"], ["buku", "Buku prediksi", "Iklan 10 detik"]]],
-  ["Video kampanye", "Mulai Rp300 ribu", "Beberapa video dengan satu pesan, untuk mengajak orang bertindak. Semuanya dibuat dengan AI.", "300000", [["mu-ajakan", "Suara suporter MU", "Animasi komik"], ["weluvunited", "Karena cinta, kita mau", "Animasi teks"], ["mu-20tahun", "20 tahun, berapa lama lagi?", "Gaya sinematik"], ["mu-suara", "We deserve better", "Ajakan singkat"], ["mu-reporter", "Laporan dari stadion", "Gaya berita"]]],
-  ["Konten review dan promo", "Edit mulai Rp100 ribu", "Rekaman dari HP kami potong, beri teks, dan musik. Cocok untuk makanan, tempat, dan promo.", "100000", [["domino", "Pizza topping abon", "Review makanan"], ["timezone", "Promo tempat bermain", "Review tempat"], ["kfc", "Promo ayam goreng", "Review promo"], ["dange", "Pertama kali makan dange", "Jajanan tradisional"]]],
-  ["Liputan acara", "Edit mulai Rp100 ribu", "Rekaman satu acara dirangkum jadi video pendek yang siap diunggah.", "100000", [["yeehaw", "Tarot di acara Yeehaw", "Rangkuman acara"], ["recap", "Tarot activity", "Rangkuman acara"]]]
+/* Video: berkas, judul, keterangan, jenis, cara dibuat. Berkas: video/NAMA.mp4, NAMA-loop.mp4, NAMA.jpg */
+const VIDEO = [
+  ["domino", "Pizza topping abon", "Review makanan", "review", "Rekaman asli"],
+  ["clay", "Animasi clay, tangan ajaib", "Cerita pendek", "animasi", "AI"],
+  ["timezone", "Promo tempat bermain", "Review tempat", "review", "Rekaman asli"],
+  ["prediksi", "Prediksi 2027", "Iklan jasa", "promo", "AI"],
+  ["yeehaw", "Tarot di acara Yeehaw", "Rangkuman acara", "acara", "Rekaman asli"],
+  ["mu-ajakan", "Suara suporter MU", "Animasi komik", "animasi", "AI"],
+  ["kfc", "Promo ayam goreng", "Ajakan pakai promo", "promo", "Rekaman asli"],
+  ["weluvunited", "Karena cinta, kita mau", "Animasi teks", "animasi", "AI"],
+  ["dange", "Pertama kali makan dange", "Jajanan tradisional", "review", "Rekaman asli"],
+  ["buku", "Buku prediksi", "Iklan 10 detik", "promo", "AI"],
+  ["recap", "Tarot activity", "Rangkuman acara", "acara", "Rekaman asli"],
+  ["mu-20tahun", "20 tahun, berapa lama lagi?", "Gaya sinematik", "animasi", "AI"],
+  ["mu-reporter", "Laporan dari stadion", "Gaya berita", "animasi", "AI"],
+  ["mu-suara", "We deserve better", "Ajakan singkat", "animasi", "AI"]
 ];
+const JENIS = [["Semua", "Rekaman asli dan AI", ""], ["Review", "Makanan, tempat, produk", "review"], ["Promo", "Iklan dan ajakan beli", "promo"], ["Acara", "Rangkuman satu acara", "acara"], ["Kampanye dan animasi", "Cerita, komik, sinematik", "animasi"]];
 const SEGITIGA = '<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M6 4.5 35 22 6 39.5z" fill="#FFB400" stroke="#FFB400" stroke-width="5" stroke-linejoin="round"/></svg>';
 const rel = $("rel");
 
@@ -87,18 +100,17 @@ const jalankan = v => { if (!berhenti && terlihat.has(v)) v.play().catch(() => {
 const pantau = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) terlihat.add(e.target); else terlihat.delete(e.target); jalankan(e.target); }), { threshold: .35 });
 function isiVideo(i) {
   rel.querySelectorAll("video").forEach(v => { pantau.unobserve(v); terlihat.delete(v); });
-  rel.innerHTML = JASA[i][4].map(([n, judul, ket]) => `<li><button type="button" data-v="${n}"><span class="gambar"><video class="loop" src="video/${n}-loop.mp4" poster="video/${n}.jpg" width="360" height="640" muted loop playsinline preload="none"></video>${SEGITIGA}</span><strong>${judul}</strong><small>${ket}</small></button></li>`).join("");
+  rel.innerHTML = VIDEO.filter(v => !JENIS[i][2] || v[3] === JENIS[i][2]).map(([n, judul, ket, , cara]) => `<li><button type="button" data-v="${n}"><span class="gambar"><video class="loop" src="video/${n}-loop.mp4" poster="video/${n}.jpg" width="360" height="640" muted loop playsinline preload="none"></video>${SEGITIGA}<span class="cara">${cara}</span></span><strong>${judul}</strong><small>${ket}</small></button></li>`).join("");
   rel.scrollLeft = 0;
   rel.querySelectorAll("video").forEach(v => { v.muted = true; pantau.observe(v); });
-  $("jasaKet").textContent = JASA[i][2]; $("jasaPilih").dataset.harga = JASA[i][3];
 }
-daftarPilih($("jasaVideo"), JASA, isiVideo);
+daftarPilih($("jasaVideo"), JENIS, isiVideo);
 document.querySelectorAll(".panggung video").forEach(v => { v.muted = true; pantau.observe(v); });
 isiVideo(0);
-$("jasaPilih").addEventListener("click", e => {
-  const i = document.querySelector(`#paket [data-g="${e.currentTarget.dataset.harga === "300000" ? "ai" : "edit"}"][data-p="${e.currentTarget.dataset.harga}"]`);
-  if (!i.checked) i.click();
-});
+document.querySelectorAll("[data-nota]").forEach(a => a.addEventListener("click", () => {
+  const pilihan = [...document.querySelectorAll(`#paket [data-g="${a.dataset.nota}"]`)];
+  if (!pilihan.some(i => i.checked)) pilihan[0].click();
+}));
 const henti = $("henti");
 function tulisHenti() { henti.textContent = berhenti ? "Jalankan gerakan" : "Hentikan gerakan"; }
 henti.addEventListener("click", () => { berhenti = !berhenti; tulisHenti(); semuaLoop().forEach(jalankan); gulung(); });
