@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lereng, contoh website glamping | Magna Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../logo/ikon-48.png">
+<style>
+@font-face{font-family:Mont;src:url(../montserrat.woff2) format("woff2");font-weight:100 900}
+:root{--tua:#12332F;--daun:#2C5F55;--pagi:#FFD9B0;--awan:#F3F6F1}
+*{box-sizing:border-box;margin:0}
+body{font:450 17px/1.6 Mont,sans-serif;color:var(--tua);background:var(--awan);overflow-x:clip}
+a{color:inherit}button,a,select,input[type=date]{cursor:pointer}
+:focus-visible{outline:3px solid var(--tua);outline-offset:3px}
+.w{max-width:1100px;margin:auto;padding:0 24px}
+.contoh{background:#04062B;color:#fff;font-size:.88rem;padding:10px 0;position:relative;z-index:3}
+.contoh .w{display:flex;justify-content:space-between;gap:16px;align-items:center}.contoh a{white-space:nowrap;padding:8px 0}
+.hero{position:relative;height:min(860px,94svh);min-height:600px;overflow:hidden;background:linear-gradient(#F7A66B,#FFD9B0 52%,#FFEFD9)}
+.hero svg{position:absolute;left:0;bottom:-2px;width:100%;height:64%;will-change:transform}
+.hero .w{position:relative;padding-top:clamp(48px,9vh,96px)}
+h1{font-weight:300;font-size:clamp(2.7rem,7vw,5.8rem);line-height:1;letter-spacing:-.05em;max-width:12ch}
+.hero p{margin-top:18px;max-width:36ch;font-weight:500}
+.nama{font-weight:700;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:26px}
+.cek{background:var(--tua);color:#fff;padding:64px 0}
+.cek form{display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:16px;align-items:end;margin-top:26px}
+.cek label{font-weight:600;font-size:.92rem;display:grid;gap:7px}
+.cek input,.cek select{height:54px;border:0;border-radius:4px;padding:0 14px;font:600 1rem Mont;color:var(--tua);background:#fff;width:100%}
+.btn{height:54px;border:0;border-radius:4px;padding:0 26px;font:700 1rem Mont;background:var(--pagi);color:var(--tua)}
+.btn:hover{background:#fff}.btn:active{transform:translateY(2px)}
+.cek :focus-visible{outline-color:var(--pagi)}
+#hasil{margin-top:20px;font-size:1.15rem;font-weight:500;min-height:1.7em}
+h2{font-weight:300;font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:-.04em;line-height:1.08}
+.hari{padding:84px 0}
+.hari dl{margin-top:34px;display:grid;grid-template-columns:150px 1fr}
+.hari dt,.hari dd{padding:20px 0;border-top:1px solid #B9CBC3;margin:0}
+.hari dt{font-weight:700;color:var(--daun)}.hari dd{font-size:1.2rem}
+@media(max-width:760px){.cek form{grid-template-columns:1fr}.hari dl{grid-template-columns:84px 1fr}.contoh .w{align-items:flex-start;flex-direction:column;gap:2px}.hero svg{height:62%}}
+</style>
+</head>
+<body>
+<div class="contoh"><div class="w"><span>Proyek konsep. Lereng tempat menginap fiktif buatan Magna Studio.</span><a href="../#web">Kembali ke Magna Studio</a></div></div>
+<main>
+<section class="hero">
+  <svg data-k=".34" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1040" cy="190" r="74" fill="#FFF6E6"/><path fill="#E9A583" d="M0 640V330l170-120 130 90 190-210 160 190 150-90 210 150 190-170 240 180v290z"/></svg>
+  <svg data-k=".2" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#7F9C8A" d="M0 640V420l220-130 180 110 200-170 230 190 180-90 210 130 220-110v290z"/></svg>
+  <svg data-k=".08" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#2C5F55" d="M0 640V500l260-70 260 60 300-90 280 90 340-60v210z"/><path fill="#FFF1DC" d="M690 520l74-104 74 104z"/><path fill="#F0B56E" d="M746 520l18-50 18 50z"/><path fill="#FFF1DC" d="M880 532l52-74 52 74z"/><path fill="#F0B56E" d="M920 532l12-34 12 34z"/></svg>
+  <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#12332F" d="M0 640V560l60-90 40 70 50-110 60 120 60-70 50 80 200 20 420-30 180 20 40-80 50 60 60-130 60 130 50-80 60 90v80z"/></svg>
+  <div class="w"><p class="nama">Lereng</p><h1>Bangun, buka tenda, langsung gunung.</h1><p>Tenda berkasur untuk dua sampai empat orang. Kamar mandi air hangat, sarapan diantar.</p></div>
+</section>
+<section class="cek"><div class="w">
+  <h2>Kapan mau naik?</h2>
+  <form id="f">
+    <label>Datang<input type="date" id="a" required></label>
+    <label>Pulang<input type="date" id="b" required></label>
+    <label>Tenda<select id="t"><option value="650000">Tenda berdua</option><option value="980000">Tenda berempat</option></select></label>
+    <button class="btn">Hitung biaya</button>
+  </form>
+  <p id="hasil" role="status"></p>
+</div></section>
+<section class="hari"><div class="w"><h2>Hari pertama biasanya begini</h2><dl><dt>14.00</dt><dd>Tiba, simpan tas, minum teh jahe di dek kayu.</dd><dt>16.30</dt><dd>Jalan kaki ke titik matahari terbenam.</dd><dt>19.00</dt><dd>Makan malam di dekat api unggun.</dd><dt>05.15</dt><dd>Dibangunkan pelan kalau langitnya cerah.</dd></dl></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const s=new Date;s.setDate(s.getDate()+7);$('a').value=iso(s);$('a').min=iso(new Date);s.setDate(s.getDate()+2);$('b').value=iso(s);
+$('f').onsubmit=e=>{e.preventDefault();const m=Math.round((new Date($('b').value)-new Date($('a').value))/864e5);
+$('hasil').textContent=m<1?'Tanggal pulang harus setelah tanggal datang.':`${m} malam, ${$('t').selectedOptions[0].text.toLowerCase()}: Rp${(m*$('t').value).toLocaleString('id-ID')}. Ini halaman contoh, jadi belum ada yang dipesan.`};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const g=document.querySelectorAll('[data-k]');addEventListener('scroll',()=>{if(scrollY<1000)g.forEach(x=>x.style.transform=`translateY(${scrollY*x.dataset.k}px)`)},{passive:true})}
+</script>
+</body>
+</html>

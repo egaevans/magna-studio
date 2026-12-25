@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawit Raya, contoh landing page sambal | Magna Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../logo/ikon-48.png">
+<style>
+@font-face{font-family:Mont;src:url(../montserrat.woff2) format("woff2");font-weight:100 900}
+:root{--merah:#C81D11;--krem:#FFF1D6;--gelap:#3A0703;--daun:#1F6B2E;--latar:#C81D11}
+*{box-sizing:border-box;margin:0}
+body{font:500 17px/1.55 Mont,sans-serif;background:var(--krem);color:var(--gelap);overflow-x:clip}
+button,a,label{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--gelap);outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+.contoh{background:#04062B;color:#fff;font-size:.88rem;padding:10px 0}
+.contoh .w{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.contoh a{white-space:nowrap;padding:8px 0}
+.hero{background:var(--latar);color:var(--krem);transition:background .5s;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:600px}
+h1{font-size:clamp(3.2rem,9.5vw,7.4rem);line-height:.86;font-weight:900;letter-spacing:-.05em}
+.hero p{margin:26px 0;max-width:34ch;font-size:1.12rem}
+.merek{font-weight:900;font-size:1.25rem;letter-spacing:-.03em;padding:26px 0;position:absolute;top:0}
+.botol{height:540px;margin:auto;display:block;transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.btn{display:inline-block;border:0;background:var(--krem);color:var(--gelap);font:800 1rem Mont;padding:17px 26px;border-radius:6px;text-decoration:none}
+.btn:hover{background:#fff}.btn:active{transform:translateY(2px)}
+.atur{padding:72px 0}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;letter-spacing:-.04em;line-height:1}
+.level{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0;border:3px solid var(--gelap);border-radius:8px;overflow:hidden}
+.level input{position:absolute;opacity:0}
+.level span{display:block;padding:22px 20px;font-weight:500;font-size:.96rem;height:100%}
+.level b{display:block;font-size:1.5rem;font-weight:900;letter-spacing:-.03em}
+.level label+label span{border-left:3px solid var(--gelap)}
+.level label:hover span{background:#FFE3AE}
+.level :checked+span{background:var(--gelap);color:var(--krem)}
+.level :focus-visible+span{outline:4px solid var(--daun);outline-offset:-8px}
+.pesan{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.jml{display:flex;align-items:center;border:3px solid var(--gelap);border-radius:8px}
+.jml button{width:52px;height:52px;border:0;background:none;font:800 1.5rem Mont;color:inherit}
+.jml button:hover{background:#FFE3AE}.jml output{min-width:40px;text-align:center;font-weight:800;font-size:1.2rem}
+.total{font-weight:900;font-size:1.7rem;letter-spacing:-.03em}
+.pesan .btn{background:var(--daun);color:#fff}.pesan .btn:hover{background:var(--gelap)}
+#info{flex-basis:100%;font-weight:600;min-height:1.6em}
+.teman{background:var(--daun);color:var(--krem);padding:64px 0}
+.teman ul{list-style:none;padding:0;margin-top:22px;font-weight:900;font-size:clamp(1.8rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.045em}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;padding-top:96px;min-height:0}.botol{height:400px;margin-bottom:-40px}.merek{top:0}.level{grid-template-columns:1fr}.level label+label span{border-left:0;border-top:3px solid var(--gelap)}.contoh .w{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="contoh"><div class="w"><span>Proyek konsep. Rawit Raya merek fiktif buatan Magna Studio.</span><a href="../#web">Kembali ke Magna Studio</a></div></div>
+<main>
+<section class="hero"><div class="w">
+  <p class="merek">Rawit Raya</p>
+  <div><h1>Pedasnya niat.</h1><p>Sambal botolan dari rawit merah, bawang, dan terasi bakar. Diulek pagi, dikirim sore.</p><a class="btn" href="#atur">Pilih level pedas</a></div>
+  <svg class="botol" id="botol" viewBox="0 0 220 520" role="img" aria-label="Botol sambal Rawit Raya">
+    <rect x="72" y="8" width="76" height="62" rx="8" fill="#1F6B2E"/><path d="M80 24h60M80 38h60M80 52h60" stroke="#154D20" stroke-width="4"/>
+    <path d="M82 70h56v44c0 26 52 36 52 86v274c0 24-14 38-38 38H68c-24 0-38-14-38-38V200c0-50 52-60 52-86z" fill="#7E0D05"/>
+    <path d="M46 214c0-40 42-50 48-84" fill="none" stroke="#E4584C" stroke-width="9" stroke-linecap="round"/>
+    <rect x="30" y="232" width="160" height="196" fill="#FFF1D6"/>
+    <path d="M64 330c10 44 56 58 96 34-34 4-54-12-62-46-6-14-38-12-34 12z" fill="#C81D11"/><path d="M80 312c0-16 6-24 18-30" stroke="#1F6B2E" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <text x="110" y="268" text-anchor="middle" font-family="Mont" font-weight="900" font-size="25" letter-spacing="-1" fill="#3A0703">Rawit Raya</text>
+    <text id="cap" x="110" y="412" text-anchor="middle" font-family="Mont" font-weight="800" font-size="17" fill="#3A0703">level Nagih</text>
+  </svg>
+</div></section>
+<section class="atur" id="atur"><div class="w">
+  <h2>Seberapa berani?</h2>
+  <div class="level" role="radiogroup" aria-label="Level pedas">
+    <label><input type="radio" name="lv" value="Santai" data-w="#B5530C"><span><b>Santai</b>Hangat di lidah, aman untuk makan siang kantor.</span></label>
+    <label><input type="radio" name="lv" value="Nagih" data-w="#C81D11" checked><span><b>Nagih</b>Pedas yang bikin nambah nasi.</span></label>
+    <label><input type="radio" name="lv" value="Nekat" data-w="#4A0703"><span><b>Nekat</b>Siapkan air minum. Jangan dipakai menantang mertua.</span></label>
+  </div>
+  <div class="pesan">
+    <div class="jml"><button type="button" id="kurang" aria-label="Kurangi botol">−</button><output id="n">2</output><button type="button" id="tambah" aria-label="Tambah botol">+</button></div>
+    <span class="total" id="tot"></span>
+    <button class="btn" type="button" id="beli">Masukkan pesanan</button>
+    <p id="info" role="status"></p>
+  </div>
+</div></section>
+<section class="teman"><div class="w"><h2>Paling cocok dengan</h2><ul><li>nasi hangat,</li><li>tahu goreng,</li><li>mi instan tengah malam.</li></ul></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);let n=2;
+const lv=()=>document.querySelector('[name=lv]:checked');
+function gambar(){$('n').textContent=n;$('tot').textContent='Rp'+(n*28000).toLocaleString('id-ID');$('cap').textContent='level '+lv().value;document.documentElement.style.setProperty('--latar',lv().dataset.w);$('info').textContent=''}
+$('tambah').onclick=()=>{n=Math.min(24,n+1);gambar();goyang()};$('kurang').onclick=()=>{n=Math.max(1,n-1);gambar()};
+function goyang(){$('botol').style.transform='rotate(-6deg)';setTimeout(()=>$('botol').style.transform='',180)}
+document.querySelectorAll('[name=lv]').forEach(r=>r.onchange=()=>{gambar();goyang()});
+$('beli').onclick=()=>{$('info').textContent=`${n} botol level ${lv().value} tercatat. Ini halaman contoh, jadi pesanannya tidak dikirim ke mana pun.`};
+gambar();
+</script>
+</body>
+</html>
