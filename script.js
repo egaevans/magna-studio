@@ -7,11 +7,14 @@ const tenang = matchMedia("(prefers-reduced-motion:reduce)").matches;
 document.documentElement.classList.add("js");
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); });
 
+const halus = tenang ? "auto" : "smooth";
+
 /* Menu: tandai bagian yang sedang dilihat */
-const tabs = [...document.querySelectorAll('.tab a:not(.tab-logo)')], tabJalur = document.querySelector(".tab-in");
+const tabs = [...document.querySelectorAll('nav.lengket a[href^="#"]')], tabJalur = document.querySelector("nav.lengket .tab-in");
 const bagian = tabs.map(t => document.querySelector(t.hash));
 let aktif = -1;
 function tandai() {
+  if (!tabs.length) return;
   let i = bagian.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .4);
   if (i === aktif) return;
   aktif = i;
@@ -25,7 +28,7 @@ let antre = false;
 function gulir() {
   antre = false; tandai();
   document.body.classList.toggle("turun", scrollY > 110);
-  if (tenang) return;
+  if (tenang || !panggung) return;
   const s = panggung.getBoundingClientRect(), tengah = s.top + s.height / 2, awal = panggung.offsetTop + s.height / 2;
   const mulai = Math.min(awal, innerHeight), akhir = innerHeight * .46;
   const p = Math.min(1, Math.max(0, (mulai - tengah) / Math.max(120, mulai - akhir)));
@@ -33,7 +36,8 @@ function gulir() {
 }
 const minta = () => { if (!antre) { antre = true; requestAnimationFrame(gulir); } };
 addEventListener("scroll", minta, { passive: true }); addEventListener("resize", minta); gulir();
-if (tenang) panggung.style.setProperty("--p", 1);
+if (!panggung) { /* hanya ada di beranda */ }
+else if (tenang) panggung.style.setProperty("--p", 1);
 else if (matchMedia("(hover:hover)").matches) panggung.parentNode.addEventListener("pointermove", e => {
   panggung.style.setProperty("--mx", (e.clientX / innerWidth - .5).toFixed(3));
   panggung.style.setProperty("--my", (e.clientY / innerHeight - .5).toFixed(3));
@@ -48,6 +52,14 @@ const daftarPilih = (el, isi, saat) => {
   });
 };
 
+/* Video pendek yang berputar sendiri selama terlihat */
+let berhenti = tenang;
+const terlihat = new Set(), semuaLoop = () => document.querySelectorAll("video.loop");
+const jalankan = v => { if (!berhenti && terlihat.has(v)) v.play().catch(() => {}); else v.pause(); };
+const pantau = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) terlihat.add(e.target); else terlihat.delete(e.target); jalankan(e.target); }), { threshold: .35 });
+semuaLoop().forEach(v => { v.muted = true; pantau.observe(v); });
+
+if ($("karya")) {
 /* Website: nama, jenis, gambar, tinggi gambar, keterangan, alamat */
 const SITUS = [
   ["Griya Konstruksi", "Klien, fabrikasi stainless", "griya", 2700, "Katalog produk stainless. Pembeli bisa minta penawaran untuk tiap produk.", "https://egaevans.github.io/griya-konstruksi/"],
@@ -73,6 +85,19 @@ daftarPilih($("situs"), SITUS, i => {
 $("situsMirip").href = mirip(SITUS[0][0]);
 new IntersectionObserver(([e]) => { if (e.isIntersecting !== situsTampak) { situsTampak = e.isIntersecting; gulung(); } }, { threshold: .5 }).observe(jendela);
 
+/* Aplikasi Magna Tarot: berpindah tampilan di dalam bingkai HP */
+const FITUR = [["Energi harian", "Tampilan awal aplikasi"], ["Tanya ya atau tidak", "Pengguna memilih kartunya"], ["Jawaban kartu", "Hasil dari kartu yang dipilih"], ["Cek kecocokan", "Untuk pasangan"], ["Cari hari baik", "Berdasarkan rencana pengguna"], ["Tema bulan dan tahun", "Bacaan jangka panjang"], ["Angka hidup", "Dihitung dari tanggal lahir"]];
+const layar = $("layarTarot"), fitur = $("fiturTarot");
+daftarPilih(fitur, FITUR, i => {
+  layar.src = `img/tarot/layar-${i + 1}.jpg`; layar.alt = `Magna Tarot: ${FITUR[i][0]}`;
+  if (!tenang) layar.animate([{ opacity: .3, transform: "translateX(26px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+});
+$("hpTarot").addEventListener("click", () => {
+  const b = [...fitur.children], kini = b.findIndex(x => x.getAttribute("aria-pressed") === "true");
+  const lanjut = b[(kini + 1) % b.length];
+  lanjut.click(); fitur.scrollTo({ left: lanjut.offsetLeft - 28, behavior: halus });
+});
+
 /* Video: berkas, judul, keterangan, jenis, cara dibuat. Berkas: video/NAMA.mp4, NAMA-loop.mp4, NAMA.jpg */
 const VIDEO = [
   ["domino", "Pizza topping abon", "Review makanan", "review", "Rekaman asli"],
@@ -94,10 +119,6 @@ const JENIS = [["Semua", "Rekaman asli dan AI", ""], ["Review", "Makanan, tempat
 const SEGITIGA = '<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M6 4.5 35 22 6 39.5z" fill="#FFB400" stroke="#FFB400" stroke-width="5" stroke-linejoin="round"/></svg>';
 const rel = $("rel");
 
-let berhenti = tenang;
-const terlihat = new Set(), semuaLoop = () => document.querySelectorAll("video.loop");
-const jalankan = v => { if (!berhenti && terlihat.has(v)) v.play().catch(() => {}); else v.pause(); };
-const pantau = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) terlihat.add(e.target); else terlihat.delete(e.target); jalankan(e.target); }), { threshold: .35 });
 function isiVideo(i) {
   rel.querySelectorAll("video").forEach(v => { pantau.unobserve(v); terlihat.delete(v); });
   rel.innerHTML = VIDEO.filter(v => !JENIS[i][2] || v[3] === JENIS[i][2]).map(([n, judul, ket, , cara]) => `<li><button type="button" data-v="${n}"><span class="gambar"><video class="loop" src="video/${n}-loop.mp4" poster="video/${n}.jpg" width="360" height="640" muted loop playsinline preload="none"></video>${SEGITIGA}<span class="cara">${cara}</span></span><strong>${judul}</strong><small>${ket}</small></button></li>`).join("");
@@ -105,18 +126,12 @@ function isiVideo(i) {
   rel.querySelectorAll("video").forEach(v => { v.muted = true; pantau.observe(v); });
 }
 daftarPilih($("jasaVideo"), JENIS, isiVideo);
-document.querySelectorAll(".panggung video").forEach(v => { v.muted = true; pantau.observe(v); });
 isiVideo(0);
-document.querySelectorAll("[data-nota]").forEach(a => a.addEventListener("click", () => {
-  const pilihan = [...document.querySelectorAll(`#paket [data-g="${a.dataset.nota}"]`)];
-  if (!pilihan.some(i => i.checked)) pilihan[0].click();
-}));
 const henti = $("henti");
 function tulisHenti() { henti.textContent = berhenti ? "Jalankan gerakan" : "Hentikan gerakan"; }
 henti.addEventListener("click", () => { berhenti = !berhenti; tulisHenti(); semuaLoop().forEach(jalankan); gulung(); });
 tulisHenti();
 
-const halus = tenang ? "auto" : "smooth";
 document.querySelectorAll(".rel-atur .geser").forEach(b => b.addEventListener("click", () => rel.scrollBy({ left: b.dataset.arah * rel.clientWidth * .7, behavior: halus })));
 
 const putar = $("putar"), pv = $("putarVideo"), pesanV = $("putarPesan");
@@ -150,7 +165,9 @@ document.querySelectorAll("[data-pos]").forEach(pos => {
   kiri.addEventListener("click", () => ke(kini() - 1)); kanan.addEventListener("click", () => ke(kini() + 1));
   jalur.addEventListener("scroll", tulis, { passive: true }); tulis();
 });
+}
 
+if ($("paket")) {
 /* Nota */
 const paket = $("paket"), nota = $("nota");
 const barHp = document.createElement("a");
@@ -192,3 +209,13 @@ let diDaftar = false, diNota = false;
 const aturBar = () => barHp.classList.toggle("on", diDaftar && !diNota);
 new IntersectionObserver(([e]) => { diDaftar = e.isIntersecting; aturBar(); }, { rootMargin: "-30% 0px -30% 0px" }).observe(paket);
 new IntersectionObserver(([e]) => { diNota = e.isIntersecting; aturBar(); }).observe(nota);
+// Tautan "Hitung biaya" dari halaman lain membawa layanan yang dipilih, misalnya harga.html?pilih=lp
+const diminta = paket.querySelector(`[data-g="${CSS.escape(new URLSearchParams(location.search).get("pilih") || "")}"]`);
+if (diminta) { paket.querySelectorAll("input:checked").forEach(i => { i.checked = false; }); diminta.checked = true; hitung(); diminta.closest("fieldset").scrollIntoView({ block: "center" }); }
+}
+
+// Alamat lama seperti /#video sekarang ada di halaman portofolio
+if (document.body.classList.contains("depan")) {
+  const tujuan = { web: "portofolio", aplikasi: "portofolio", sosmed: "portofolio", video: "portofolio", desain: "portofolio", karya: "portofolio", harga: "harga", pesan: "harga" }[location.hash.slice(1)];
+  if (tujuan) location.replace(`${tujuan}.html${location.hash}`);
+}
