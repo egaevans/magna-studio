@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Didih, contoh website kafe | Magna Studio</title><meta name="robots" content="noindex"><link rel="icon" href="../logo/ikon-48.png">
+<style>
+@font-face{font-family:R;font-weight:900;src:url(rubik-900.woff2)}@font-face{font-family:R;font-weight:700;src:url(rubik-700.woff2)}@font-face{font-family:R;font-weight:400;src:url(rubik-400.woff2)}
+:root{--h:#0E4B36;--p:#FFB9C8;--m:#D9371A;--k:#FFF4EC}
+*{box-sizing:border-box;margin:0}body{font:400 17px/1.5 R,sans-serif;color:var(--h);background:var(--k);overflow-x:clip}
+a{color:inherit}a,button{cursor:pointer}button{font:inherit;color:inherit}img{display:block;max-width:100%}:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding:0 24px}
+.contoh{background:#04062B;color:#fff;font-size:.88rem;padding:10px 0}.contoh .w{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}.contoh a{padding:6px 0}
+h1,h2{font-weight:900;letter-spacing:-.055em;line-height:.9}
+.hero{background:var(--p);display:grid;grid-template-columns:1.15fr 1fr;min-height:min(720px,88svh)}
+.kiri{padding:34px clamp(24px,5vw,80px) 48px;display:flex;flex-direction:column}
+.mk{font-weight:900;font-size:2rem;letter-spacing:-.05em}.mk:after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--m);margin-left:.1em}
+h1{font-size:clamp(3.6rem,9.4vw,8.6rem);margin:auto 0 26px}
+.kiri p{max-width:34ch;font-size:1.15rem}.hero img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--h);color:#fff;font-weight:700;text-decoration:none;width:fit-content}.btn:hover{background:var(--m)}.btn:active{transform:translateY(2px)}
+.kiri .btn{margin-top:26px}
+.menu{padding:84px 0 130px}h2{font-size:clamp(2.6rem,6.4vw,5.2rem)}
+.jenis{display:flex;gap:8px;margin:28px 0 12px}.jenis button{min-height:48px;padding:8px 20px;border:2px solid var(--h);border-radius:8px;background:none;font-weight:700}.jenis button:hover{background:#FFDCE4}.jenis [aria-pressed=true]{background:var(--h);color:#fff}
+.menu ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.menu li{display:grid;grid-template-columns:104px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:2px solid var(--h)}.menu li[hidden]{display:none}
+.menu li img{width:104px;height:104px;object-fit:cover;border-radius:8px}.menu b{display:block;font-weight:900;font-size:1.35rem;letter-spacing:-.04em;line-height:1.1}.menu small{font-size:.94rem;display:block;margin:4px 0}
+.at{display:flex;align-items:center;border:2px solid var(--h);border-radius:8px}.at button{width:46px;height:46px;border:0;background:none;font-weight:900;font-size:1.3rem}.at button:hover{background:var(--p)}.at output{min-width:22px;text-align:center;font-weight:700}
+.tempat{background:var(--h);color:var(--p);display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}.tempat img{width:100%;height:100%;object-fit:cover;min-height:340px}.tempat div{padding:clamp(36px,6vw,84px)}.tempat dl{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:8px 22px}.tempat dd{margin:0;font-weight:700}
+.bar{position:fixed;inset:auto 0 0;background:var(--m);color:#fff;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden}.bar.on{transform:none;visibility:visible}.bar .w{display:flex;align-items:center;gap:20px;min-height:80px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.bar b{font-size:1.3rem;font-weight:900;letter-spacing:-.03em}.bar .btn{margin-left:auto;background:#fff;color:var(--h)}.bar .btn:hover{background:var(--p)}#info{flex-basis:100%;font-weight:700}#info:empty{display:none}
+@media(max-width:800px){.hero,.tempat,.menu ul{grid-template-columns:1fr}.hero{min-height:0}.hero img{height:78vw}h1{margin-top:54px}.menu li{grid-template-columns:80px 1fr auto;gap:12px}.menu li img{width:80px;height:80px}.at button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="contoh"><div class="w"><span>Proyek konsep. Didih kafe fiktif buatan Magna Studio.</span><a href="../#web">Kembali ke Magna Studio</a></div></div>
+<main>
+<section class="hero"><div class="kiri"><span class="mk">didih</span><h1>Ngantuk? Sini dulu.</h1><p>Kopi susu, kue wortel, dan meja yang ada colokannya. Buka jam 7 pagi.</p><a class="btn" href="#menu">Pesan dari menu</a></div><img src="../img/foto/interior.jpg" width="900" height="1100" alt="Ruang dalam kafe dengan cahaya matahari" fetchpriority="high"></section>
+<section class="menu" id="menu"><div class="w"><h2>Mau apa?</h2><div class="jenis" role="group" aria-label="Jenis menu"><button aria-pressed="true" data-j="">Semua</button><button aria-pressed="false" data-j="minum">Minum</button><button aria-pressed="false" data-j="makan">Makan</button></div><ul id="daftar"></ul></div></section>
+<section class="tempat"><img src="../img/foto/ngobrol.jpg" width="1100" height="733" loading="lazy" alt="Dua orang mengobrol sambil minum kopi"><div><h2>Mampir</h2><dl><dt>Senin sampai Jumat</dt><dd>07.00 sampai 21.00</dd><dt>Sabtu dan Minggu</dt><dd>08.00 sampai 23.00</dd></dl></div></section>
+</main>
+<div class="bar" id="bar"><div class="w"><b id="tot"></b><span id="jml"></span><button class="btn" id="kirim">Kirim pesanan</button><p id="info" role="status"></p></div></div>
+<script>
+const M=[['Es kopi susu gula aren','Kopi, susu, gula aren cair',18000,'minum','susu'],['Latte panas','Susu dikukus pelan, tidak pahit',22000,'minum','latte'],['Es teh stroberi','Teh hitam dan stroberi segar',20000,'minum','merah'],['Dirty kecil','Espresso di atas susu dingin',24000,'minum','kecil'],['Croissant mentega','Dipanggang tiap jam 7',26000,'makan','croissant'],['Kue wortel','Pakai kacang, krimnya tebal',25000,'makan','kue'],['Pasta jamur','Jamur, peterseli, keju',42000,'makan','pasta'],['Salad ayam','Bit, selada, saus wijen',38000,'makan','salad']];
+const n=M.map(()=>0),$=i=>document.getElementById(i),rp=x=>'Rp'+x.toLocaleString('id-ID');
+$('daftar').innerHTML=M.map((m,i)=>`<li data-j="${m[3]}"><img src="../img/foto/m-${m[4]}.jpg" width="104" height="104" loading="lazy" alt=""><div><b>${m[0]}</b><small>${m[1]}</small>${rp(m[2])}</div><div class="at"><button data-i="${i}" data-d="-1" aria-label="Kurangi ${m[0]}">−</button><output>0</output><button data-i="${i}" data-d="1" aria-label="Tambah ${m[0]}">+</button></div></li>`).join('');
+$('daftar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;n[i]=Math.max(0,n[i]+ +b.dataset.d);b.parentNode.querySelector('output').textContent=n[i];const q=n.reduce((a,x)=>a+x,0);$('bar').classList.toggle('on',q>0);$('tot').textContent=rp(n.reduce((a,x,k)=>a+x*M[k][2],0));$('jml').textContent=q+' pesanan';$('info').textContent=''};
+document.querySelectorAll('.jenis button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.jenis button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#daftar li').forEach(l=>l.hidden=!!b.dataset.j&&l.dataset.j!==b.dataset.j)});
+$('kirim').onclick=()=>$('info').textContent='Di website asli, pesanan ini masuk ke WhatsApp kafe. Ini halaman contoh, jadi tidak dikirim.';
+</script></body></html>

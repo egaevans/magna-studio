@@ -7,66 +7,103 @@ const tenang = matchMedia("(prefers-reduced-motion:reduce)").matches;
 document.documentElement.classList.add("js");
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); });
 
-/* Menu HP */
-const menu = $("menu"), nav = $("nav");
-function bukaMenu(ya) { nav.classList.toggle("buka", ya); menu.setAttribute("aria-expanded", ya); menu.textContent = ya ? "Tutup" : "Menu"; }
-menu.addEventListener("click", () => bukaMenu(!nav.classList.contains("buka")));
-nav.addEventListener("click", e => { if (e.target.closest("a")) bukaMenu(false); });
-addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("buka")) { bukaMenu(false); menu.focus(); } });
+/* Menu: tandai bagian yang sedang dilihat */
+const tabs = [...document.querySelectorAll('.tab a:not(.tab-logo)')], tabJalur = document.querySelector(".tab-in");
+const bagian = tabs.map(t => document.querySelector(t.hash));
+let aktif = -1;
+function tandai() {
+  let i = bagian.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .4);
+  if (i === aktif) return;
+  aktif = i;
+  tabs.forEach((t, k) => k === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+  if (tabs[i]) tabJalur.scrollTo({ left: tabs[i].offsetLeft - tabJalur.clientWidth / 2 + tabs[i].offsetWidth / 2, behavior: tenang ? "auto" : "smooth" });
+}
 
-/* Panel logo terbuka mengikuti gulir */
-const hero = $("hero"), panggung = $("panggung");
+/* Panel logo terbuka saat mendekati tengah layar */
+const panggung = $("panggung");
 let antre = false;
-function lipat() {
-  antre = false;
-  let p;
-  if (innerWidth > 820) { const r = hero.getBoundingClientRect(); p = -(r.top - 76) / (r.height - innerHeight) * 1.25; }
-  else { const s = panggung.getBoundingClientRect(); p = (innerHeight * .5 - (s.top + s.height * .5)) / (innerHeight * .3) + .35; }
-  p = Math.min(1, Math.max(0, p));
+function gulir() {
+  antre = false; tandai();
+  document.body.classList.toggle("turun", scrollY > 110);
+  if (tenang) return;
+  const s = panggung.getBoundingClientRect(), tengah = s.top + s.height / 2, awal = panggung.offsetTop + s.height / 2;
+  const mulai = Math.min(awal, innerHeight), akhir = innerHeight * .46;
+  const p = Math.min(1, Math.max(0, (mulai - tengah) / Math.max(120, mulai - akhir)));
   panggung.style.setProperty("--p", (p * p * (3 - 2 * p)).toFixed(3));
 }
-const minta = () => { if (!antre) { antre = true; requestAnimationFrame(lipat); } };
+const minta = () => { if (!antre) { antre = true; requestAnimationFrame(gulir); } };
+addEventListener("scroll", minta, { passive: true }); addEventListener("resize", minta); gulir();
 if (tenang) panggung.style.setProperty("--p", 1);
-else {
-  addEventListener("scroll", minta, { passive: true }); addEventListener("resize", minta); lipat();
-  if (matchMedia("(hover:hover)").matches) hero.addEventListener("pointermove", e => {
-    panggung.style.setProperty("--mx", (e.clientX / innerWidth - .5).toFixed(3));
-    panggung.style.setProperty("--my", (e.clientY / innerHeight - .5).toFixed(3));
-  });
-}
+else if (matchMedia("(hover:hover)").matches) panggung.parentNode.addEventListener("pointermove", e => {
+  panggung.style.setProperty("--mx", (e.clientX / innerWidth - .5).toFixed(3));
+  panggung.style.setProperty("--my", (e.clientY / innerHeight - .5).toFixed(3));
+});
 
-/* Video. jenis: "ai" atau "asli". Berkas: video/NAMA.mp4, NAMA-loop.mp4, NAMA.jpg */
-const VIDEO = [
-  ["clay", "ai", "Animasi clay, tangan ajaib", "Cerita pendek tanpa syuting"],
-  ["domino", "asli", "Pizza topping abon", "Konten review makanan"],
-  ["prediksi", "ai", "Prediksi 2027", "Iklan jasa tarot"],
-  ["timezone", "asli", "Promo tempat bermain", "Konten review tempat"],
-  ["weluvunited", "ai", "Kampanye suporter MU", "Animasi gaya komik"],
-  ["dange", "asli", "Pertama kali makan dange", "Konten jajanan tradisional"],
-  ["aneurisma", "ai", "Aneurisma otak", "Animasi penjelasan medis"],
-  ["yeehaw", "asli", "Tarot di acara Yeehaw", "Liputan acara"],
-  ["buku", "ai", "Buku prediksi", "Iklan 10 detik"],
-  ["kfc", "asli", "Promo ayam goreng", "Konten review promo"]
+const daftarPilih = (el, isi, saat) => {
+  el.innerHTML = isi.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${x[0]}<small>${x[1]}</small></button>`).join("");
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    saat(+b.dataset.i);
+  });
+};
+
+/* Website: nama, jenis, gambar, tinggi gambar, keterangan, alamat */
+const SITUS = [
+  ["Griya Konstruksi", "Klien", "griya", 2700, "Klien di Jember, fabrikasi stainless. Pembeli bisa minta penawaran untuk tiap produk.", "https://egaevans.github.io/griya-konstruksi/"],
+  ["Magna Tarot", "Usaha kami", "tarot", 2700, "Pengunjung membaca layanan dan artikel, lalu memesan lewat WhatsApp.", "https://magnatarot.com/"],
+  ["Didih", "Contoh, kafe fiktif", "didih", 1515, "Website kafe. Pilih menu, atur jumlahnya, totalnya langsung terhitung.", "konsep/didih.html"],
+  ["Lereng", "Contoh, glamping fiktif", "lereng", 1195, "Website penginapan. Pilih tanggal dan tenda, biayanya langsung keluar.", "konsep/lereng.html"]
+];
+const jendela = $("jendela"), sImg = $("situsImg");
+let situsTampak = false;
+function gulung() {
+  jendela.classList.remove("jalan");
+  jendela.style.setProperty("--akhir", `${Math.min(0, jendela.clientHeight - sImg.offsetHeight)}px`);
+  jendela.style.setProperty("--lama", `${Math.max(5, sImg.offsetHeight / 190)}s`);
+  void jendela.offsetWidth;
+  if (situsTampak && !berhenti) jendela.classList.add("jalan");
+}
+daftarPilih($("situs"), SITUS, i => {
+  const [nama, , g, t, ket, url] = SITUS[i];
+  sImg.height = t; sImg.src = `img/web-${g}.jpg`; sImg.alt = `Website ${nama}`;
+  $("situsKet").textContent = ket; $("situsBuka").href = url; gulung();
+});
+new IntersectionObserver(([e]) => { if (e.isIntersecting !== situsTampak) { situsTampak = e.isIntersecting; gulung(); } }, { threshold: .5 }).observe(jendela);
+
+/* Video per jasa. Berkas: video/NAMA.mp4, NAMA-loop.mp4, NAMA.jpg */
+const JASA = [
+  ["Video AI", "Mulai Rp300 ribu", "Tidak perlu syuting. Cukup cerita atau foto produk, kami buatkan gambar, suara, dan teksnya.", "300000", [["clay", "Animasi clay, tangan ajaib", "Cerita pendek"], ["prediksi", "Prediksi 2027", "Iklan jasa tarot"], ["buku", "Buku prediksi", "Iklan 10 detik"]]],
+  ["Video kampanye", "Mulai Rp300 ribu", "Beberapa video dengan satu pesan, untuk mengajak orang bertindak. Semuanya dibuat dengan AI.", "300000", [["mu-ajakan", "Suara suporter MU", "Animasi komik"], ["weluvunited", "Karena cinta, kita mau", "Animasi teks"], ["mu-20tahun", "20 tahun, berapa lama lagi?", "Gaya sinematik"], ["mu-suara", "We deserve better", "Ajakan singkat"], ["mu-reporter", "Laporan dari stadion", "Gaya berita"]]],
+  ["Konten review dan promo", "Edit mulai Rp100 ribu", "Rekaman dari HP kami potong, beri teks, dan musik. Cocok untuk makanan, tempat, dan promo.", "100000", [["domino", "Pizza topping abon", "Review makanan"], ["timezone", "Promo tempat bermain", "Review tempat"], ["kfc", "Promo ayam goreng", "Review promo"], ["dange", "Pertama kali makan dange", "Jajanan tradisional"]]],
+  ["Liputan acara", "Edit mulai Rp100 ribu", "Rekaman satu acara dirangkum jadi video pendek yang siap diunggah.", "100000", [["yeehaw", "Tarot di acara Yeehaw", "Rangkuman acara"], ["recap", "Tarot activity", "Rangkuman acara"]]]
 ];
 const SEGITIGA = '<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M6 4.5 35 22 6 39.5z" fill="#FFB400" stroke="#FFB400" stroke-width="5" stroke-linejoin="round"/></svg>';
 const rel = $("rel");
-rel.innerHTML = VIDEO.map(([n, j, judul, ket]) => `<li data-j="${j}"${n === "aneurisma" ? ' class="lebar"' : ""}><button type="button" data-v="${n}"><span class="gambar"><video class="loop" src="video/${n}-loop.mp4" poster="video/${n}.jpg" width="360" height="640" muted loop playsinline preload="none"></video>${SEGITIGA}</span><strong>${judul}</strong><small>${ket}</small></button></li>`).join("");
 
 let berhenti = tenang;
-const terlihat = new Set(), semuaLoop = document.querySelectorAll("video.loop");
+const terlihat = new Set(), semuaLoop = () => document.querySelectorAll("video.loop");
 const jalankan = v => { if (!berhenti && terlihat.has(v)) v.play().catch(() => {}); else v.pause(); };
 const pantau = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) terlihat.add(e.target); else terlihat.delete(e.target); jalankan(e.target); }), { threshold: .35 });
-semuaLoop.forEach(v => { v.muted = true; pantau.observe(v); });
+function isiVideo(i) {
+  rel.querySelectorAll("video").forEach(v => { pantau.unobserve(v); terlihat.delete(v); });
+  rel.innerHTML = JASA[i][4].map(([n, judul, ket]) => `<li><button type="button" data-v="${n}"><span class="gambar"><video class="loop" src="video/${n}-loop.mp4" poster="video/${n}.jpg" width="360" height="640" muted loop playsinline preload="none"></video>${SEGITIGA}</span><strong>${judul}</strong><small>${ket}</small></button></li>`).join("");
+  rel.scrollLeft = 0;
+  rel.querySelectorAll("video").forEach(v => { v.muted = true; pantau.observe(v); });
+  $("jasaKet").textContent = JASA[i][2]; $("jasaPilih").dataset.harga = JASA[i][3];
+}
+daftarPilih($("jasaVideo"), JASA, isiVideo);
+document.querySelectorAll(".panggung video").forEach(v => { v.muted = true; pantau.observe(v); });
+isiVideo(0);
+$("jasaPilih").addEventListener("click", e => {
+  const i = document.querySelector(`#paket [data-g="${e.currentTarget.dataset.harga === "300000" ? "ai" : "edit"}"][data-p="${e.currentTarget.dataset.harga}"]`);
+  if (!i.checked) i.click();
+});
 const henti = $("henti");
 function tulisHenti() { henti.textContent = berhenti ? "Jalankan gerakan" : "Hentikan gerakan"; }
-henti.addEventListener("click", () => { berhenti = !berhenti; tulisHenti(); semuaLoop.forEach(jalankan); });
+henti.addEventListener("click", () => { berhenti = !berhenti; tulisHenti(); semuaLoop().forEach(jalankan); gulung(); });
 tulisHenti();
 
-document.querySelectorAll(".saring button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".saring button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  rel.querySelectorAll("li").forEach(li => { li.hidden = b.dataset.f !== "semua" && li.dataset.j !== b.dataset.f; });
-  rel.scrollTo({ left: 0 });
-}));
 const halus = tenang ? "auto" : "smooth";
 document.querySelectorAll(".rel-atur .geser").forEach(b => b.addEventListener("click", () => rel.scrollBy({ left: b.dataset.arah * rel.clientWidth * .7, behavior: halus })));
 
@@ -77,17 +114,15 @@ rel.addEventListener("click", e => {
   pemicu = b;
   $("putarJudul").textContent = b.querySelector("strong").textContent;
   pesanV.textContent = "Memuat video...";
-  const lebar = b.parentNode.classList.contains("lebar");
-  pv.width = lebar ? 1280 : 720; pv.height = lebar ? 720 : 1280;
   pv.poster = `video/${b.dataset.v}.jpg`; pv.src = `video/${b.dataset.v}.mp4`;
-  semuaLoop.forEach(v => v.pause());
+  semuaLoop().forEach(v => v.pause());
   putar.showModal(); pv.play().catch(() => {});
 });
 pv.addEventListener("loadeddata", () => { pesanV.textContent = ""; });
 pv.addEventListener("error", () => { if (pv.getAttribute("src")) pesanV.textContent = "Videonya gagal dimuat. Periksa internetmu, lalu buka lagi."; });
 $("tutup").addEventListener("click", () => putar.close());
 putar.addEventListener("click", e => { if (e.target === putar) putar.close(); });
-putar.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); pesanV.textContent = ""; semuaLoop.forEach(jalankan); if (pemicu) pemicu.focus(); });
+putar.addEventListener("close", () => { if (putar.open) return; pv.pause(); pv.removeAttribute("src"); pv.load(); pesanV.textContent = ""; semuaLoop().forEach(jalankan); if (pemicu) pemicu.focus(); });
 
 /* Carousel contoh */
 const PANAH = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -103,36 +138,6 @@ document.querySelectorAll("[data-pos]").forEach(pos => {
   kiri.addEventListener("click", () => ke(kini() - 1)); kanan.addEventListener("click", () => ke(kini() + 1));
   jalur.addEventListener("scroll", tulis, { passive: true }); tulis();
 });
-
-/* Judul terbuka seperti panel, dan halaman web contoh bergulir sendiri di HP */
-const buka = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("buka"); buka.unobserve(e.target); } }), { threshold: .1 });
-document.querySelectorAll("[data-lipat]").forEach(h => buka.observe(h));
-if (matchMedia("(hover:none)").matches) {
-  const gulir = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("jalan", e.isIntersecting && !berhenti)), { threshold: .8 });
-  document.querySelectorAll(".situs a").forEach(a => gulir.observe(a));
-}
-
-/* Aplikasi konsep Cukurin */
-const LAYANAN = [["Potong rambut", 35000, "30 menit"], ["Potong dan keramas", 45000, "40 menit"], ["Cukur jenggot", 25000, "20 menit"], ["Paket ayah dan anak", 65000, "60 menit"]];
-const JAM = ["10.00", "10.30", "11.00", "13.00", "13.30", "14.00", "16.00", "16.30", "19.00"], PENUH = ["10.30", "13.00", "16.30"];
-const hpLayar = $("hpLayar"), hpBalik = $("hpBalik");
-let tahap = 0, lay = 0, jam = "";
-function gambarHp(fokus) {
-  hpBalik.hidden = tahap === 0;
-  if (tahap === 0) hpLayar.innerHTML = `<h4>Mau diapakan rambutnya?</h4>${LAYANAN.map(([n, h, w], i) => `<button type="button" class="lay" data-i="${i}"><span>${n}<small>${w}</small></span><span>Rp${titik(h)}</span></button>`).join("")}`;
-  if (tahap === 1) hpLayar.innerHTML = `<h4>Datang jam berapa?</h4><div class="jam">${JAM.map(j => `<button type="button" data-jam="${j}" aria-pressed="${j === jam}"${PENUH.includes(j) ? " disabled" : ""}>${j}</button>`).join("")}</div><p class="kata">Jam yang dicoret sudah penuh.</p><button type="button" class="btn" data-ambil${jam ? "" : " disabled"}>${jam ? `Ambil jam ${jam}` : "Pilih jam dulu"}</button>`;
-  if (tahap === 2) hpLayar.innerHTML = `<div class="tiket">Tiket kamu<b>${jam}</b>${LAYANAN[lay][0]}<br>Rp${titik(LAYANAN[lay][1])}, bayar di tempat</div><p class="kata">Ini aplikasi contoh, jadi belum ada kursi yang benar-benar dipesan.</p><button type="button" class="btn" data-ulang>Coba dari awal</button>`;
-  if (fokus) hpLayar.querySelector(fokus).focus({ preventScroll: true });
-}
-hpLayar.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.i) { lay = +b.dataset.i; jam = ""; tahap = 1; gambarHp("button"); }
-  else if (b.dataset.jam) { jam = b.dataset.jam; gambarHp(`[data-jam="${jam}"]`); }
-  else if ("ambil" in b.dataset) { tahap = 2; gambarHp("button"); }
-  else { tahap = 0; jam = ""; gambarHp("button"); }
-});
-hpBalik.addEventListener("click", () => { tahap--; gambarHp("button"); });
-gambarHp();
 
 /* Nota */
 const paket = $("paket"), nota = $("nota");
