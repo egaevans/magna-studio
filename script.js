@@ -81,7 +81,7 @@ if ($("karya")) {
 const SITUS = [
   ["Griya Konstruksi", "Klien, fabrikasi stainless", "griya", 2700, "Katalog produk stainless. Pembeli bisa minta penawaran untuk tiap produk.", "https://egaevans.github.io/griya-konstruksi/"],
   ["Magna Tarot", "Jasa tarot", "tarot", 2700, "Pengunjung membaca layanan dan artikel, lalu memesan lewat WhatsApp.", "https://magnatarot.com/"],
-  ["Hoki Coffee", "Landing page kopi kaleng", "hoki", 2090, "Dibuka dengan video iklan, lalu pembeli memilih isi paketnya.", "konsep/hoki.html"],
+  ["Hoki Coffee", "Web kopi kaleng", "hoki", 2090, "Dibuka dengan video iklan, lalu pembeli memilih isi paketnya.", "konsep/hoki.html"],
   ["Bakso Bakar", "Website kuliner", "bakso", 1953, "Pembeli mencampur sendiri 10 tusuk, lengkap dengan lokasi dan jam buka.", "konsep/bakso.html"],
   ["Didih", "Template kafe", "didih", 1515, "Pilih menu, atur jumlahnya, totalnya langsung terhitung.", "konsep/didih.html"],
   ["Lereng", "Template penginapan", "lereng", 1195, "Pilih tanggal dan tenda, biaya menginapnya langsung keluar.", "konsep/lereng.html"]
