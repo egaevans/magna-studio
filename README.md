@@ -12,3 +12,4 @@ Website jasa web, aplikasi, sosmed, desain, dan video.
 - Foto pada contoh merek: Burst by Shopify
 - Warna: `:root` di `style.css`
 - Harga "mulai" juga tertulis di `index.html`, `layanan.html`, dan `portofolio.html`, jadi ubah di sana juga
+- Video pembuka beranda: `video/reel.mp4` (laptop) dan `video/reel-hp.mp4` (HP), gambar awalnya `reel.jpg` dan `reel-hp.jpg`

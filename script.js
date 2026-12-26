@@ -22,12 +22,29 @@ function tandai() {
   if (tabs[i]) tabJalur.scrollTo({ left: tabs[i].offsetLeft - tabJalur.clientWidth / 2 + tabs[i].offsetWidth / 2, behavior: tenang ? "auto" : "smooth" });
 }
 
+/* Tombol panah: kembali ke atas */
+$("naik").addEventListener("click", () => { scrollTo({ top: 0, behavior: halus }); document.querySelector(".tab-logo").focus({ preventScroll: true }); });
+
+/* Video layar penuh di beranda. Versi tegak untuk HP, versi lebar untuk laptop. */
+const reel = $("reel");
+if (reel) {
+  const jeda = $("jeda"), sempit = matchMedia("(max-width:820px)");
+  let distop = tenang;
+  const mulai = () => { if (!distop) reel.play().catch(() => {}); };
+  const pasang = () => { const n = sempit.matches ? "reel-hp" : "reel"; reel.poster = `video/${n}.jpg`; reel.src = `video/${n}.mp4`; mulai(); };
+  const tulis = () => { jeda.classList.toggle("diam", reel.paused); jeda.setAttribute("aria-label", reel.paused ? "Putar video" : "Hentikan video"); };
+  reel.addEventListener("play", tulis); reel.addEventListener("pause", tulis);
+  jeda.addEventListener("click", () => { distop = !reel.paused; if (distop) reel.pause(); else mulai(); });
+  sempit.addEventListener("change", pasang); pasang(); tulis();
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) mulai(); else reel.pause(); }).observe(reel);
+}
+
 /* Panel logo terbuka saat mendekati tengah layar */
 const panggung = $("panggung");
 let antre = false;
 function gulir() {
   antre = false; tandai();
-  document.body.classList.toggle("turun", scrollY > 110);
+  document.body.classList.toggle("turun", scrollY > innerHeight * .8);
   if (tenang || !panggung) return;
   const s = panggung.getBoundingClientRect(), tengah = s.top + s.height / 2, awal = panggung.offsetTop + s.height / 2;
   const mulai = Math.min(awal, innerHeight), akhir = innerHeight * .46;
