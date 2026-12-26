@@ -7,7 +7,8 @@ Website jasa web, aplikasi, sosmed, desain, dan video.
 - Daftar website: `SITUS` di `script.js`. Daftar video: `VIDEO` di `script.js`, berkasnya di folder `video`
 - Logo resmi: folder `logo`. `banner-gelap.png`, `banner-terang.png`, `logo-tulisan-navy.png`, `ikon.png` (foto profil). Berlatar transparan: `logo-lengkap.png` untuk latar gelap, `logo-terang.png` untuk latar terang.
 - Tampilan aplikasi Magna Tarot: `img/tarot/layar-1.jpg` sampai `layar-7.jpg`, daftarnya `FITUR` di `script.js`
-- Template: `konsep/didih.html` (kafe), `konsep/lereng.html` (glamping), `konsep/laris.html` (aplikasi kasir), gambar carousel di `img/desain`
+- Template: `konsep/hoki.html` (kopi kaleng), `konsep/bakso.html` (bakso bakar), `konsep/donat.html` (aplikasi donat), `konsep/didih.html` (kafe), `konsep/lereng.html` (glamping), `konsep/laris.html` (aplikasi kasir), gambar carousel di `img/desain`
+- Feed Hoki, Donat Mama, Bakso Bakar: `img/feed`
 - Foto pada contoh merek: Burst by Shopify
 - Warna: `:root` di `style.css`
 - Harga "mulai" juga tertulis di `index.html`, `layanan.html`, dan `portofolio.html`, jadi ubah di sana juga

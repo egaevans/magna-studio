@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplikasi pesan Donat Mama | Magna Studio</title><meta name="robots" content="noindex"><link rel="icon" href="../logo/ikon-48.png">
+<style>
+@font-face{font-family:R;font-weight:900;src:url(rubik-900.woff2)}@font-face{font-family:R;font-weight:700;src:url(rubik-700.woff2)}@font-face{font-family:R;font-weight:400;src:url(rubik-400.woff2)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:400 15px/1.4 R,sans-serif;color:#4A1530;background:#D6246E}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:disabled{cursor:not-allowed}:focus-visible{outline:3px solid #4A1530;outline-offset:2px}
+.app{max-width:440px;height:100%;margin:auto;background:#FFF3F6;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.atas{background:#D6246E;color:#fff;padding:18px 18px 0;flex:none}.atas p{font-size:.86rem}.atas h1{font-weight:900;font-size:1.65rem;letter-spacing:-.04em;line-height:1.05}
+.kotak{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;border-radius:16px 16px 0 0;padding:10px 12px 12px;margin:14px auto 0;max-width:262px;border:5px solid #FFB9D3;border-bottom:0}
+.kotak button{aspect-ratio:1;border-radius:50%;border:2.5px dashed #F3A3C0;color:#B0185A;font-weight:700;display:grid;place-items:center}.kotak button.isi{border-color:transparent}.kotak .dn{width:100%;animation:jatuh .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes jatuh{from{transform:translateY(-46px) rotate(-70deg);opacity:0}}
+.gulir{flex:1;overflow-y:auto;padding:14px 18px 18px}.gulir h2{font-weight:900;font-size:1.15rem;letter-spacing:-.03em;margin-bottom:4px}
+.rasa{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 0;border-bottom:2px solid #FFD3E1}.rasa b{display:block;font-weight:700}.rasa small{font-size:.82rem}.rasa .hg{font-weight:700}.rasa:hover:not(:disabled) .dn{transform:rotate(40deg)}.rasa .dn{transition:transform .35s}.rasa:disabled{opacity:.55}
+.bawah{flex:none;display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;border-top:2px solid #FFD3E1}.bawah div{flex:1}.bawah b{font-weight:900;font-size:1.25rem;letter-spacing:-.03em;display:block;line-height:1.15}.bawah small{font-size:.82rem}
+.ya{min-height:50px;padding:0 22px;border-radius:10px;background:#D6246E;color:#fff;font-weight:700}.ya:hover:not(:disabled){background:#4A1530}.ya:disabled{background:#F6D5E0;color:#7A3A55}
+[hidden]{display:none!important}.lay{flex:1;display:flex;flex-direction:column;min-height:0}
+.pil{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 22px}.pil button{min-height:56px;border-radius:10px;background:#fff;border:2.5px solid #FFB9D3;font-weight:700}.pil button:hover{border-color:#D6246E}.pil [aria-pressed=true]{background:#4A1530;border-color:#4A1530;color:#fff}
+.ring{list-style:none;padding:0;margin:6px 0 20px}.ring li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px solid #FFD3E1}
+.balik{min-height:44px;font-weight:700;margin:-6px 0 6px;text-decoration:underline;text-underline-offset:3px;color:#fff}
+.tahap{list-style:none;padding:0;margin-top:20px}.tahap li{display:flex;gap:14px;align-items:center;padding:13px 0;font-weight:700;color:#8A5068}.tahap i{width:34px;height:34px;border-radius:50%;border:3px solid #F3A3C0;flex:none}.tahap .ok{color:#4A1530}.tahap .ok i{background:#FFC72E;border-color:#4A1530}
+.putar{display:block;width:130px;margin:20px auto 0}.putar .dn{animation:put 5s linear infinite}@keyframes put{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main class="app">
+<section class="lay" id="l1"><div class="atas"><p>Donat Mama</p><h1 id="ajak">Isi kotakmu, enam donat.</h1><div class="kotak" id="kotak"></div></div>
+<div class="gulir"><h2>Pilih rasanya</h2><div id="rasa"></div></div>
+<div class="bawah"><div><b id="tot">Rp0</b><small id="sisa" aria-live="polite">Harga contoh</small></div><button class="ya" id="lanjut" disabled>Lanjut</button></div></section>
+<section class="lay" id="l2" hidden><div class="atas" style="padding-bottom:16px"><button class="balik" id="balik">Ubah isi kotak</button><h1>Mau diterima bagaimana?</h1></div>
+<div class="gulir"><div class="pil" id="cara"><button aria-pressed="true">Diantar</button><button aria-pressed="false">Ambil sendiri</button></div><h2>Jam berapa?</h2><div class="pil" id="jam"><button aria-pressed="true">09.00</button><button aria-pressed="false">12.00</button><button aria-pressed="false">15.00</button><button aria-pressed="false">18.00</button></div><h2>Isi kotak</h2><ul class="ring" id="ring"></ul></div>
+<div class="bawah"><div><b id="tot2"></b><small>1 kotak, 6 donat</small></div><button class="ya" id="pesan">Pesan</button></div></section>
+<section class="lay" id="l3" hidden><div class="atas" style="padding-bottom:18px"><p>Pesanan contoh</p><h1 id="judul3"></h1></div>
+<div class="gulir"><span class="putar" id="putar"></span><ul class="tahap" id="tahap" aria-live="polite"></ul></div>
+<div class="bawah"><div><small>Ini aplikasi contoh, jadi tidak ada pesanan yang terkirim.</small></div><button class="ya" id="lagi">Pesan lagi</button></div></section>
+</main><script src="donat-gambar.js"></script><script>
+const $=i=>document.getElementById(i),rp=n=>'Rp'+n.toLocaleString('id-ID');let isi=[],cara='Diantar',jam='09.00',w=[];
+const layar=n=>[1,2,3].forEach(i=>$('l'+i).hidden=i!==n),jumlah=()=>isi.reduce((a,k)=>a+DONAT[k].harga,0);
+$('rasa').innerHTML=Object.entries(DONAT).map(([k,d])=>`<button class="rasa" data-k="${k}" aria-label="Tambah ${d.nama}, ${rp(d.harga)}">${donat(k)}<span><b>${d.nama}</b><small>${d.ket}</small></span><span class="hg">${rp(d.harga)}</span></button>`).join('');
+function gambar(baru){const K=$('kotak');[...Array(6)].forEach((_,i)=>{let b=K.children[i];if(!b){b=document.createElement('button');K.append(b);b.onclick=()=>{if(isi[i]){isi.splice(i,1);gambar()}}}const k=isi[i]||'';if(b.dataset.k!==k){b.dataset.k=k;b.className=k?'isi':'';b.innerHTML=k?donat(k):i+1}b.disabled=!k;b.setAttribute('aria-label',k?'Keluarkan '+DONAT[k].nama:'Tempat ke-'+(i+1)+' masih kosong')});
+const s=6-isi.length;$('ajak').textContent=s===6?'Isi kotakmu, enam donat.':s?'Kurang '+s+' donat lagi.':'Kotaknya penuh!';$('sisa').textContent=s===6?'Harga contoh':s?'Pencet donat di kotak untuk mengeluarkan':'Siap dipesan';$('tot').textContent=rp(jumlah());$('lanjut').disabled=s>0;document.querySelectorAll('.rasa').forEach(b=>b.disabled=!s)}
+$('rasa').onclick=e=>{const b=e.target.closest('.rasa');if(b&&isi.length<6){isi.push(b.dataset.k);gambar()}};
+$('lanjut').onclick=()=>{const h={};isi.forEach(k=>h[k]=(h[k]||0)+1);$('ring').innerHTML=Object.entries(h).map(([k,n])=>`<li><span>${n} ${DONAT[k].nama}</span><b>${rp(n*DONAT[k].harga)}</b></li>`).join('');$('tot2').textContent=rp(jumlah());layar(2);$('balik').focus()};
+$('balik').onclick=()=>layar(1);
+for(const g of['cara','jam'])$(g).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(g).children].forEach(x=>x.setAttribute('aria-pressed',x===b));g==='cara'?cara=b.textContent:jam=b.textContent};
+$('pesan').onclick=()=>{const antar=cara==='Diantar',T=['Pesanan diterima','Donat digoreng dan dihias',antar?'Kurir jalan ke tempatmu':'Siap diambil di toko'];$('judul3').textContent=(antar?'Diantar jam ':'Diambil jam ')+jam+'.';$('putar').innerHTML=donat(isi[0]);const tl=n=>$('tahap').innerHTML=T.map((t,i)=>`<li class="${i<n?'ok':''}"><i></i>${t}</li>`).join('');tl(1);w=[setTimeout(()=>tl(2),1800),setTimeout(()=>tl(3),3800)];layar(3)};
+$('lagi').onclick=()=>{w.forEach(clearTimeout);isi=[];gambar();layar(1)};gambar();
+</script></body></html>

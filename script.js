@@ -64,11 +64,13 @@ if ($("karya")) {
 const SITUS = [
   ["Griya Konstruksi", "Klien, fabrikasi stainless", "griya", 2700, "Katalog produk stainless. Pembeli bisa minta penawaran untuk tiap produk.", "https://egaevans.github.io/griya-konstruksi/"],
   ["Magna Tarot", "Jasa tarot", "tarot", 2700, "Pengunjung membaca layanan dan artikel, lalu memesan lewat WhatsApp.", "https://magnatarot.com/"],
+  ["Hoki Coffee", "Landing page kopi kaleng", "hoki", 2090, "Dibuka dengan video iklan, lalu pembeli memilih isi paketnya.", "konsep/hoki.html"],
+  ["Bakso Bakar", "Website kuliner", "bakso", 1953, "Pembeli mencampur sendiri 10 tusuk, lengkap dengan lokasi dan jam buka.", "konsep/bakso.html"],
   ["Didih", "Template kafe", "didih", 1515, "Pilih menu, atur jumlahnya, totalnya langsung terhitung.", "konsep/didih.html"],
   ["Lereng", "Template penginapan", "lereng", 1195, "Pilih tanggal dan tenda, biaya menginapnya langsung keluar.", "konsep/lereng.html"]
 ];
 const jendela = $("jendela"), sImg = $("situsImg");
-const mirip = nama => wa(`Halo Magna Studio, saya mau website yang mirip ${nama} untuk usaha saya.`);
+const mirip = nama => wa(`Halo Magna Studio, saya mau website kaya ${nama} untuk usaha saya.`);
 let situsTampak = false;
 function gulung() {
   jendela.classList.remove("jalan");
@@ -100,7 +102,11 @@ $("hpTarot").addEventListener("click", () => {
 
 /* Video: berkas, judul, keterangan, jenis, cara dibuat. Berkas: video/NAMA.mp4, NAMA-loop.mp4, NAMA.jpg */
 const VIDEO = [
+  ["hoki", "Better with Hoki", "Iklan kopi kaleng", "iklan", "AI"],
+  ["bakso", "Bukan bakso biasa", "Iklan bakso bakar", "iklan", "AI"],
+  ["bakso-baru", "Hadir rasa baru", "Iklan menu baru", "iklan", "AI"],
   ["domino", "Pizza topping abon", "Review makanan", "review", "Rekaman asli"],
+  ["hoki-lebar", "Better with Hoki, versi lebar", "Untuk YouTube dan layar toko", "iklan", "AI", "lebar"],
   ["clay", "Animasi clay, tangan ajaib", "Cerita pendek", "animasi", "AI"],
   ["timezone", "Promo tempat bermain", "Review tempat", "review", "Rekaman asli"],
   ["prediksi", "Prediksi 2027", "Iklan jasa", "promo", "AI"],
@@ -115,13 +121,13 @@ const VIDEO = [
   ["mu-reporter", "Laporan dari stadion", "Gaya berita", "animasi", "AI"],
   ["mu-suara", "We deserve better", "Ajakan singkat", "animasi", "AI"]
 ];
-const JENIS = [["Semua", "Rekaman asli dan AI", ""], ["Review", "Makanan, tempat, produk", "review"], ["Promo", "Iklan dan ajakan beli", "promo"], ["Acara", "Rangkuman satu acara", "acara"], ["Kampanye dan animasi", "Cerita, komik, sinematik", "animasi"]];
+const JENIS = [["Semua", "Rekaman asli dan AI", ""], ["Komersial", "Iklan produk dan merek", "iklan"], ["Review", "Makanan, tempat, produk", "review"], ["Promo", "Ajakan beli dan pakai jasa", "promo"], ["Acara", "Rangkuman satu acara", "acara"], ["Kampanye dan animasi", "Cerita, komik, sinematik", "animasi"]];
 const SEGITIGA = '<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M6 4.5 35 22 6 39.5z" fill="#FFB400" stroke="#FFB400" stroke-width="5" stroke-linejoin="round"/></svg>';
 const rel = $("rel");
 
 function isiVideo(i) {
   rel.querySelectorAll("video").forEach(v => { pantau.unobserve(v); terlihat.delete(v); });
-  rel.innerHTML = VIDEO.filter(v => !JENIS[i][2] || v[3] === JENIS[i][2]).map(([n, judul, ket, , cara]) => `<li><button type="button" data-v="${n}"><span class="gambar"><video class="loop" src="video/${n}-loop.mp4" poster="video/${n}.jpg" width="360" height="640" muted loop playsinline preload="none"></video>${SEGITIGA}<span class="cara">${cara}</span></span><strong>${judul}</strong><small>${ket}</small></button></li>`).join("");
+  rel.innerHTML = VIDEO.filter(v => !JENIS[i][2] || v[3] === JENIS[i][2]).map(([n, judul, ket, , cara, lebar]) => `<li${lebar ? ' class="lebar"' : ""}><button type="button" data-v="${n}"><span class="gambar"><video class="loop" src="video/${n}-loop.mp4" poster="video/${n}.jpg" width="${lebar ? 640 : 360}" height="${lebar ? 360 : 640}" muted loop playsinline preload="none"></video>${SEGITIGA}<span class="cara">${cara}</span></span><strong>${judul}</strong><small>${ket}</small></button></li>`).join("");
   rel.scrollLeft = 0;
   rel.querySelectorAll("video").forEach(v => { v.muted = true; pantau.observe(v); });
 }
@@ -132,7 +138,7 @@ function tulisHenti() { henti.textContent = berhenti ? "Jalankan gerakan" : "Hen
 henti.addEventListener("click", () => { berhenti = !berhenti; tulisHenti(); semuaLoop().forEach(jalankan); gulung(); });
 tulisHenti();
 
-document.querySelectorAll(".rel-atur .geser").forEach(b => b.addEventListener("click", () => rel.scrollBy({ left: b.dataset.arah * rel.clientWidth * .7, behavior: halus })));
+document.querySelectorAll(".geser[data-arah]").forEach(b => { const jalur = $(b.dataset.untuk || "rel"); b.addEventListener("click", () => jalur.scrollBy({ left: b.dataset.arah * jalur.clientWidth * .7, behavior: halus })); });
 
 const putar = $("putar"), pv = $("putarVideo"), pesanV = $("putarPesan");
 let pemicu;
