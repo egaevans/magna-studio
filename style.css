@@ -217,7 +217,7 @@ details p{padding:0 36px 20px 0}
 footer{background:var(--navy);color:#fff;padding:84px 0 44px}
 .ajak{font-size:1.25rem;font-weight:600}
 .nomor{display:inline-block;color:var(--emas);font-weight:800;font-size:clamp(2.45rem,10.4vw,8.6rem);letter-spacing:-.065em;line-height:1.15;white-space:nowrap;text-decoration:none}.nomor:hover{color:#fff}
-.kaki{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-top:64px}.kaki img{width:300px;height:auto}.kontak{padding-right:84px;max-width:440px}.kontak p{white-space:nowrap}.kontak p{margin-top:12px}.kontak p b{margin-right:8px}.ig{background:#fff;color:var(--tinta);gap:12px;padding:12px 24px 12px 20px}.kaki a.ig{display:inline-flex;padding:12px 24px 12px 20px;font-weight:700}.ig svg{width:26px;height:26px;fill:currentColor}.ig:hover{background:var(--emas)}
+.kaki{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-top:64px}.kaki img{width:300px;height:auto}.kontak{padding-right:84px;max-width:440px}.kontak p{margin-top:12px}.kontak p b{margin-right:8px}.ig{background:#fff;color:var(--tinta);gap:12px;padding:12px 24px 12px 20px}.kaki a.ig{display:inline-flex;padding:12px 24px 12px 20px;font-weight:700}.ig svg{width:26px;height:26px;fill:currentColor}.ig:hover{background:var(--emas)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .naik{position:fixed;right:27px;bottom:98px;z-index:16;width:52px;height:52px;border:0;border-radius:50%;background:var(--ungu);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #fff;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s,background .2s,bottom .3s,visibility 0s .25s}.turun .naik{visibility:visible;opacity:1;transform:none;transition-delay:0s}.naik:hover{background:var(--tinta)}.naik svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
 .wa-tombol{position:fixed;right:22px;bottom:22px;z-index:16;width:62px;height:62px;border-radius:50%;background:#1DA851;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #fff;transition:scale .2s var(--lengkung),bottom .3s}
@@ -291,3 +291,4 @@ dialog video{width:auto;height:auto;max-width:100%;max-height:calc(96svh - 130px
   .hero{padding-top:76px}.naik{right:19px;bottom:88px;width:48px;height:48px}
 }
 @media(max-width:560px){.layar .btn{flex:1 1 auto}.layar h1{font-size:clamp(2.1rem,9.6vw,2.7rem)}.layar p{font-size:1.05rem;margin:14px 0 18px}}
+@media(min-width:561px){.kontak p{white-space:nowrap}}
