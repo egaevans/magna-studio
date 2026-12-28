@@ -240,5 +240,5 @@ if (diminta) { paket.querySelectorAll("input:checked").forEach(i => { i.checked 
 // Alamat lama seperti /#video sekarang ada di halaman portofolio
 if (document.body.classList.contains("depan")) {
   const tujuan = { web: "portofolio", aplikasi: "portofolio", sosmed: "portofolio", video: "portofolio", desain: "portofolio", karya: "portofolio", harga: "harga", pesan: "harga" }[location.hash.slice(1)];
-  if (tujuan) location.replace(`${tujuan}.html${location.hash}`);
+  if (tujuan) location.replace(`${tujuan}${location.hash}`);
 }

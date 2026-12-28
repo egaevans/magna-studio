@@ -13,3 +13,5 @@ Website jasa web, aplikasi, sosmed, desain, dan video.
 - Warna: `:root` di `style.css`
 - Harga "mulai" juga tertulis di `index.html`, `layanan.html`, dan `portofolio.html`, jadi ubah di sana juga
 - Video pembuka beranda: `video/reel.mp4` (laptop) dan `video/reel-hp.mp4` (HP), gambar awalnya `reel.jpg` dan `reel-hp.jpg`
+- Alamat web: https://magnastudio.pages.dev (Cloudflare Pages, proyek `magnastudio`). Isinya diambil dari GitHub Pages repo ini, jadi perubahan di `main` ikut tayang dalam beberapa menit. Alamat github.io mengarah ke sana.
+- Kalau pindah domain, ganti `magnastudio.pages.dev` di keempat halaman, `sitemap.xml`, dan `robots.txt`
